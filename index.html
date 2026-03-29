@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadiia Demchuk — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e35;
+    --blue: #2B5FAC;
+    --blue-light: #3d74c7;
+    --blue-pale: #e8eef8;
+    --cream: #f8f6f1;
+    --sand: #ede9e0;
+    --text: #1a1a2e;
+    --text-muted: #5a6478;
+    --accent: #c9965a;
+    --white: #ffffff;
+    --border: #d4dae8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,30,53,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(43,95,172,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 30%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,150,90,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 5vw 80px 8vw;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    margin-top: 0.5rem;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.55s;
+  }
+  .hero-divider {
+    width: 60px; height: 1px;
+    background: var(--accent);
+    margin: 2rem 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.65s;
+  }
+  .hero-summary {
+    max-width: 420px;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.75s;
+  }
+  .hero-links {
+    display: flex; gap: 1.2rem; margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+  .hero-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    border: 1px solid var(--blue);
+  }
+  .btn-primary:hover { background: var(--blue-light); border-color: var(--blue-light); }
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 120px 5vw 80px 2vw;
+  }
+  .hero-stats {
+    display: grid; grid-template-rows: repeat(3, auto);
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 1.4rem 2rem;
+    min-width: 220px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .stat-card:hover {
+    background: rgba(43,95,172,0.12);
+    border-color: rgba(43,95,172,0.3);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 8vw; }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--blue); }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 5rem; align-items: start;
+  }
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+    line-height: 1.85;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-aside { display: flex; flex-direction: column; gap: 1rem; }
+  .aside-card {
+    background: var(--blue-pale);
+    border-left: 3px solid var(--blue);
+    padding: 1.2rem 1.4rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .aside-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--blue);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .aside-card-value {
+    font-size: 0.88rem;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* PROJECTS */
+  .projects { background: var(--cream); }
+  .projects-grid { display: flex; flex-direction: column; gap: 3rem; }
+
+  .project-card {
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.3s, transform 0.3s;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+  }
+  .project-card:hover {
+    box-shadow: 0 12px 40px rgba(15,30,53,0.1);
+    transform: translateY(-2px);
+  }
+  .project-sidebar {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .project-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.07);
+    line-height: 1;
+  }
+  .project-role-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(201,150,90,0.35);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .project-sidebar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .project-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+  }
+  .project-body { padding: 2.5rem 2.8rem; }
+  .project-body h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.8rem;
+    margin-top: 1.8rem;
+  }
+  .project-body h4:first-child { margin-top: 0; }
+  .project-desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+  }
+  .metrics-row { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .metric-pill {
+    background: var(--blue-pale);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.5rem 1rem;
+    display: flex; flex-direction: column;
+  }
+  .metric-pill strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .metric-pill span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+  .team-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+    background: var(--sand);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+  }
+  .challenge-list {
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .challenge-list li { padding-left: 1.2rem; position: relative; margin-bottom: 0.3rem; }
+  .challenge-list li::before { content: '—'; position: absolute; left: 0; color: var(--blue); }
+
+  /* SKILLS */
+  .skills-section { background: var(--navy); }
+  .skills-section .section-eyebrow { color: var(--accent); }
+  .skills-section .section-title { color: var(--white); }
+  .skills-section .section-title em { color: var(--accent); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-group {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .skill-group:hover { background: rgba(43,95,172,0.1); }
+  .skill-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  /* METHODOLOGY */
+  .methodology { background: var(--white); }
+  .method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .method-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+  .method-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .method-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+  .method-card p {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--cream);
+    text-align: center;
+    padding: 100px 8vw;
+  }
+  .contact-section .section-title { text-align: center; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .contact-link-primary {
+    background: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--navy);
+  }
+  .contact-link-primary:hover { background: var(--blue); border-color: var(--blue); }
+  .contact-link-secondary {
+    background: transparent;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .contact-link-secondary:hover { border-color: var(--navy); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 2rem 8vw;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-sidebar { padding: 2rem; }
+    .project-num { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .method-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nadiia <span>Demchuk</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Project &amp; Delivery Management</div>
+    <h1 class="hero-name">Nadiia<br><em>Demchuk</em></h1>
+    <p class="hero-title">Delivery Manager &amp; Technical Project Manager</p>
+    <div class="hero-divider"></div>
+    <p class="hero-summary">
+      5+ years in software development across GovTech, fintech, and transportation platforms.
+      Focused on cross-functional delivery, client alignment, and building predictable, transparent processes for distributed teams.
+    </p>
+    <div class="hero-links">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="https://www.linkedin.com/in/nadiia-demchuk/" target="_blank" class="btn-secondary">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years in IT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Industries delivered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">70M+</div>
+        <div class="stat-label">MAU across platforms managed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <p class="section-eyebrow">Who I am</p>
+    <h2 class="section-title">Delivery that is <em>transparent,<br>predictable, and human</em></h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I am a Delivery Manager and Technical Project Manager with a background in QA Engineering and a Master's degree in Computer Science. My path through quality assurance into project and delivery management gives me a practical, ground-level understanding of how software is actually built — which shapes how I lead teams and communicate with clients.
+      </p>
+      <p>
+        Over the past 5+ years I have worked across <strong>GovTech, fintech, and transportation</strong> — managing cross-functional teams of up to 12 people, coordinating multi-timezone delivery, and serving as the primary bridge between engineering and international clients from Cyprus, Germany, and the US.
+      </p>
+      <p>
+        My core focus is on <strong>delivery clarity</strong>: making sure every stakeholder — from C-level to developer — knows what is happening, why it matters, and what comes next. I rebuild processes where they are broken, introduce structure where there is chaos, and keep teams aligned without slowing them down.
+      </p>
+      <p>
+        I am comfortable working in consulting environments where priorities shift, teams are distributed, and clients demand results. I bring both the process discipline and the interpersonal flexibility to make delivery work in real conditions.
+      </p>
+    </div>
+    <div class="about-aside">
+      <div class="aside-card">
+        <div class="aside-card-label">Location</div>
+        <div class="aside-card-value">Barcelona, Spain</div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-label">Languages</div>
+        <div class="aside-card-value">English (Professional) · Spanish (Basic) · Ukrainian (Native)</div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-label">Education</div>
+        <div class="aside-card-value">MSc &amp; BSc Computer Science<br>National Aviation University, Kyiv</div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-label">Working style</div>
+        <div class="aside-card-value">Remote · Cross-timezone · International clients</div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-label">LinkedIn</div>
+        <div class="aside-card-value"><a href="https://www.linkedin.com/in/nadiia-demchuk/" target="_blank" style="color:var(--blue);text-decoration:none;">linkedin.com/in/nadiia-demchuk</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="reveal">
+    <p class="section-eyebrow">Selected work</p>
+    <h2 class="section-title">Projects &amp; <em>Delivery Experience</em></h2>
+  </div>
+  <div class="projects-grid">
+
+    <!-- PROJECT 1: GOVTECH -->
+    <div class="project-card reveal">
+      <div class="project-sidebar">
+        <div class="project-num">01</div>
+        <div>
+          <div class="project-role-tag">Delivery Manager</div>
+          <div class="project-sidebar-title">GovTech CRM &amp; Resident Mobile App</div>
+          <div class="project-period">Nov 2024 — Feb 2026 · Inovari</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h4>Context</h4>
+        <p class="project-desc">
+          A government-facing CRM platform combined with a resident-facing mobile application, serving 25,000+ active users. The product covered municipal service management, utility payments, and paid services — developed alongside a banking team integrating payment infrastructure for the first time.
+        </p>
+
+        <h4>My role &amp; challenges</h4>
+        <ul class="challenge-list">
+          <li>Joined the project with no established delivery processes — rebuilt workflows, communication structure, and planning cycles from scratch</li>
+          <li>Managed a large cross-functional team: 2 backend devs, 1 frontend dev, 1 mobile dev, 1 QA, 1 designer, CTO, CEO, product manager, customer support team, accounting team, and a banking partner team</li>
+          <li>Coordinated parallel development tracks between our team and the banking team — both building payment integration for the first time with no shared precedent</li>
+          <li>Managed cross-timezone delivery with DevOps based in the US (10-hour time difference), requiring structured async communication and handover protocols</li>
+          <li>Introduced delivery transparency through revised reporting, structured sprint reviews, and aligned client communication</li>
+        </ul>
+
+        <h4>Key outcomes</h4>
+        <div class="metrics-row">
+          <div class="metric-pill">
+            <strong>60→80%</strong>
+            <span>Delivery predictability</span>
+          </div>
+          <div class="metric-pill">
+            <strong>25K+</strong>
+            <span>Active users</span>
+          </div>
+          <div class="metric-pill">
+            <strong>✓</strong>
+            <span>Payment integration launched</span>
+          </div>
+        </div>
+
+        <h4>Team structure</h4>
+        <div class="team-chips">
+          <span class="chip">Backend ×2</span>
+          <span class="chip">Frontend</span>
+          <span class="chip">Mobile Dev</span>
+          <span class="chip">QA</span>
+          <span class="chip">Designer</span>
+          <span class="chip">CTO / CEO</span>
+          <span class="chip">Product Manager</span>
+          <span class="chip">Customer Support</span>
+          <span class="chip">Banking Team</span>
+          <span class="chip">Accounting</span>
+          <span class="chip">DevOps (US-based)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: TRANSPORT -->
+    <div class="project-card reveal">
+      <div class="project-sidebar">
+        <div class="project-num">02</div>
+        <div>
+          <div class="project-role-tag">Delivery Manager</div>
+          <div class="project-sidebar-title">Transportation SaaS Platform</div>
+          <div class="project-period">Nov 2024 — Feb 2026 · Inovari</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h4>Context</h4>
+        <p class="project-desc">
+          A large-scale B2C transportation services platform — one of the top-3 in Ukraine — covering ticket sales for domestic and international routes, travel insurance, and a loyalty programme. The backend was split across two teams, with core business logic managed by a separate engineering group whose code our team depended on but could not directly access.
+        </p>
+
+        <h4>My role &amp; challenges</h4>
+        <ul class="challenge-list">
+          <li>Managed delivery across a split-team architecture with external backend dependencies — required careful dependency mapping and cross-team synchronisation</li>
+          <li>Team included: 2 fullstack devs, 1 SEO dev, 1 QA, head of marketing/product manager, CEO, designer, accounting team, plus an external backend team</li>
+          <li>Worked under Kanban with two-week planning cycles; introduced more disciplined forecasting and task organisation for the development team</li>
+          <li>Improved team delivery consistency and developer output predictability through structured workflow adjustments</li>
+        </ul>
+
+        <h4>Key outcomes</h4>
+        <div class="metrics-row">
+          <div class="metric-pill">
+            <strong>Top-3</strong>
+            <span>Platform scale in Ukraine</span>
+          </div>
+          <div class="metric-pill">
+            <strong>↑</strong>
+            <span>Dev forecast accuracy</span>
+          </div>
+          <div class="metric-pill">
+            <strong>✓</strong>
+            <span>Loyalty programme delivered</span>
+          </div>
+        </div>
+
+        <h4>Team structure</h4>
+        <div class="team-chips">
+          <span class="chip">Fullstack ×2</span>
+          <span class="chip">SEO Dev</span>
+          <span class="chip">QA</span>
+          <span class="chip">Designer</span>
+          <span class="chip">CEO</span>
+          <span class="chip">Head of Marketing / PM</span>
+          <span class="chip">Accounting</span>
+          <span class="chip">External Backend Team</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: FINTECH -->
+    <div class="project-card reveal">
+      <div class="project-sidebar">
+        <div class="project-num">03</div>
+        <div>
+          <div class="project-role-tag">Project Manager → (from QA Engineer)</div>
+          <div class="project-sidebar-title">Fintech Banking Platform for SMBs</div>
+          <div class="project-period">Oct 2020 — Oct 2024 · Right&amp;Above</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h4>Context</h4>
+        <p class="project-desc">
+          An online banking and payment platform for small and medium businesses, built for a Swiss-licensed fintech client operating from Cyprus. Over approximately 2 years on this project I transitioned from QA Engineer to Project Manager, taking on full delivery and client relationship ownership.
+        </p>
+
+        <h4>As QA Engineer</h4>
+        <ul class="challenge-list">
+          <li>Covered manual and automated testing for web and mobile; executed regression and feature verification cycles</li>
+          <li>Identified, tracked, and resolved defects in collaboration with the development team</li>
+          <li>Developed test cases, scenarios, and visual QA reports for team-wide visibility</li>
+          <li>Mentored a QA intern through onboarding and into independent task execution</li>
+        </ul>
+
+        <h4>As Project Manager</h4>
+        <ul class="challenge-list">
+          <li>Led a cross-functional team of 7–11 people including frontend devs (×3), backend devs (×4, client-side), BAs (×2), and QA (×4) — all communication routed through me</li>
+          <li>Served as the primary point of contact for the international client; gathered, clarified, and aligned requirements throughout the lifecycle</li>
+          <li>Managed scope, delivery expectations, release coordination, and quality standards before each deployment</li>
+          <li>Mentored a PM intern over several months — building their confidence in core PM tasks and independent delivery</li>
+        </ul>
+
+        <h4>Team structure (as PM)</h4>
+        <div class="team-chips">
+          <span class="chip">Frontend ×3</span>
+          <span class="chip">Backend ×4 (client-side)</span>
+          <span class="chip">QA ×4</span>
+          <span class="chip">Business Analyst ×2</span>
+          <span class="chip">PM Intern</span>
+          <span class="chip">Swiss-licensed Client (Cyprus)</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="reveal">
+    <p class="section-eyebrow">Capabilities</p>
+    <h2 class="section-title">Skills &amp; <em>Toolset</em></h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-label">Delivery &amp; Project Management</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Delivery Management</span>
+        <span class="skill-tag">Release Planning</span>
+        <span class="skill-tag">Risk &amp; Issue Handling</span>
+        <span class="skill-tag">Dependency Management</span>
+        <span class="skill-tag">Scope Management</span>
+        <span class="skill-tag">Cross-team Coordination</span>
+        <span class="skill-tag">Mentoring</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Methodologies</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Kanban</span>
+        <span class="skill-tag">Agile / Hybrid</span>
+        <span class="skill-tag">SDLC</span>
+        <span class="skill-tag">QA Processes</span>
+        <span class="skill-tag">Two-week Planning Cycles</span>
+        <span class="skill-tag">Async Communication</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Linear</span>
+        <span class="skill-tag">Confluence</span>
+        <span class="skill-tag">Slack</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Postman</span>
+        <span class="skill-tag">BrowserStack</span>
+        <span class="skill-tag">Google Sheets</span>
+        <span class="skill-tag">DevTools</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Communication &amp; Client Work</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Stakeholder Alignment</span>
+        <span class="skill-tag">International Clients</span>
+        <span class="skill-tag">C-level Communication</span>
+        <span class="skill-tag">Status Reporting</span>
+        <span class="skill-tag">Requirements Clarification</span>
+        <span class="skill-tag">Cross-timezone Teams</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Technical Background</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Manual &amp; Automated Testing</span>
+        <span class="skill-tag">Regression Testing</span>
+        <span class="skill-tag">Test Case Design</span>
+        <span class="skill-tag">Bug Tracking</span>
+        <span class="skill-tag">API Testing</span>
+        <span class="skill-tag">Computer Science (MSc)</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Industries</div>
+      <div class="skill-tags">
+        <span class="skill-tag">GovTech</span>
+        <span class="skill-tag">Fintech / Banking</span>
+        <span class="skill-tag">Transportation SaaS</span>
+        <span class="skill-tag">SMB Platforms</span>
+        <span class="skill-tag">Mobile Applications</span>
+        <span class="skill-tag">Payment Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="methodology">
+  <div class="reveal">
+    <p class="section-eyebrow">How I work</p>
+    <h2 class="section-title">Approach &amp; <em>Principles</em></h2>
+  </div>
+  <div class="method-grid reveal">
+    <div class="method-card">
+      <div class="method-card-icon">🔍</div>
+      <h3>Process before tools</h3>
+      <p>I start by understanding how a team actually works — not how it should work on paper. Before introducing any tool or framework I map the real flow, identify friction points, and build changes around the people, not around the methodology.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-card-icon">📡</div>
+      <h3>Radical delivery transparency</h3>
+      <p>Clients and stakeholders should never have to guess. I build reporting structures, status cadences, and communication channels that make delivery visible at every level — from sprint board to C-suite update.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-card-icon">🌐</div>
+      <h3>Distributed team fluency</h3>
+      <p>I have managed teams across multiple time zones and international clients across Europe and the US. I design async-first workflows that keep delivery moving without requiring everyone in the same room — or even the same day.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-card-icon">🔗</div>
+      <h3>Bridge between worlds</h3>
+      <p>My QA and Computer Science background means I speak both languages — technical and business. I translate between engineering teams and clients, align expectations, and prevent the misunderstandings that quietly derail projects.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="reveal">
+    <p class="section-eyebrow">Get in touch</p>
+    <h2 class="section-title">Open to <em>new opportunities</em></h2>
+    <p style="color:var(--text-muted);max-width:480px;margin:0 auto;font-size:0.9rem;">
+      Currently exploring Delivery Manager and Technical Project Manager roles — remote or hybrid, Europe and international.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:demchuknadya9908@gmail.com" class="contact-link contact-link-primary">✉ demchuknadya9908@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nadiia-demchuk/" target="_blank" class="contact-link contact-link-secondary">LinkedIn Profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Nadiia Demchuk — Delivery Manager &amp; Technical Project Manager</p>
+  <p>© 2026</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
