@@ -497,6 +497,77 @@
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
+  /* VIZ */
+  .metrics-inline {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .viz-mini {
+    background: var(--blue-pale);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 4px 4px 0;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .viz-mini-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
+  .viz-mini-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    width: 32px; flex-shrink: 0; text-align: right;
+  }
+  .viz-mini-track {
+    flex: 1; background: rgba(255,255,255,0.7);
+    border-radius: 2px; height: 20px; overflow: hidden;
+  }
+  .viz-container {
+    background: var(--blue-pale);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    border-left: 3px solid var(--blue);
+  }
+  .viz-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.7rem;
+  }
+  .viz-bars { display: flex; flex-direction: column; gap: 0.4rem; }
+  .viz-row { display: flex; align-items: center; gap: 0.8rem; }
+  .viz-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    width: 36px; flex-shrink: 0; text-align: right;
+  }
+  .viz-track {
+    flex: 1; background: rgba(255,255,255,0.6);
+    border-radius: 2px; height: 24px; overflow: hidden;
+  }
+  .viz-fill {
+    height: 100%; border-radius: 2px;
+    display: flex; align-items: center; padding-left: 0.6rem;
+  }
+  .viz-fill span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; font-weight: 500; color: var(--white);
+  }
+  .viz-fill-before { background: var(--text-muted); }
+  .viz-fill-after { background: var(--blue); }
+  .viz-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; color: var(--text-muted);
+  }
+  .viz-pills-row { display: flex; flex-direction: column; gap: 0.4rem; }
+  .viz-pill-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.82rem; color: var(--navy);
+  }
+  .viz-pill-icon { font-size: 0.95rem; }
+
   /* RESPONSIVE */
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; }
@@ -527,13 +598,12 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-tag">Project &amp; Delivery Management</div>
     <h1 class="hero-name">Nadiia<br><em>Demchuk</em></h1>
     <p class="hero-title">Delivery Manager &amp; Technical Project Manager</p>
     <div class="hero-divider"></div>
     <p class="hero-summary">
-      5+ years in software development across GovTech, fintech, and transportation platforms.
-      Focused on cross-functional delivery, client alignment, and building predictable, transparent processes for distributed teams.
+      5+ years in software development across GovTech, fintech, and transportation.
+      Building predictable, transparent delivery for cross-functional teams and international clients.
     </p>
     <div class="hero-links">
       <a href="#projects" class="btn-primary">View Projects</a>
@@ -548,11 +618,11 @@
       </div>
       <div class="stat-card">
         <div class="stat-num">3</div>
-        <div class="stat-label">Industries delivered</div>
+        <div class="stat-label">Projects delivered to users</div>
       </div>
       <div class="stat-card">
         <div class="stat-num">70M+</div>
-        <div class="stat-label">MAU across platforms managed</div>
+        <div class="stat-label">MAU on Inovari platforms</div>
       </div>
     </div>
   </div>
@@ -567,23 +637,16 @@
   <div class="about-grid reveal">
     <div class="about-text">
       <p>
-        I am a Delivery Manager and Technical Project Manager with a background in QA Engineering and a Master's degree in Computer Science. My path through quality assurance into project and delivery management gives me a practical, ground-level understanding of how software is actually built — which shapes how I lead teams and communicate with clients.
+        Delivery Manager and Technical Project Manager with 5+ years in software development and a background in QA Engineering. My path from quality assurance into delivery leadership gives me a practical understanding of how software is actually built — which shapes how I work with teams and communicate with clients.
       </p>
       <p>
-        Over the past 5+ years I have worked across <strong>GovTech, fintech, and transportation</strong> — managing cross-functional teams of up to 12 people, coordinating multi-timezone delivery, and serving as the primary bridge between engineering and international clients from Cyprus, Germany, and the US.
+        I have delivered across <strong>GovTech, fintech, and transportation</strong> — managing cross-functional teams of up to 12 people, coordinating multi-timezone delivery, and serving as the primary bridge between engineering and international clients from Cyprus and the US.
       </p>
       <p>
-        My core focus is on <strong>delivery clarity</strong>: making sure every stakeholder — from C-level to developer — knows what is happening, why it matters, and what comes next. I rebuild processes where they are broken, introduce structure where there is chaos, and keep teams aligned without slowing them down.
-      </p>
-      <p>
-        I am comfortable working in consulting environments where priorities shift, teams are distributed, and clients demand results. I bring both the process discipline and the interpersonal flexibility to make delivery work in real conditions.
+        My focus is <strong>delivery clarity</strong>: I rebuild processes where they are broken, introduce structure where there is chaos, and keep all stakeholders — from developer to C-level — aligned and informed throughout.
       </p>
     </div>
     <div class="about-aside">
-      <div class="aside-card">
-        <div class="aside-card-label">Location</div>
-        <div class="aside-card-value">Barcelona, Spain</div>
-      </div>
       <div class="aside-card">
         <div class="aside-card-label">Languages</div>
         <div class="aside-card-value">English (Professional) · Spanish (Basic) · Ukrainian (Native)</div>
@@ -613,6 +676,7 @@
   <div class="projects-grid">
 
     <!-- PROJECT 1: GOVTECH -->
+    <!-- PROJECT 1: GOVTECH -->
     <div class="project-card reveal">
       <div class="project-sidebar">
         <div class="project-num">01</div>
@@ -625,47 +689,33 @@
       <div class="project-body">
         <h4>Context</h4>
         <p class="project-desc">
-          A government-facing CRM platform combined with a resident-facing mobile application, serving 25,000+ active users. The product covered municipal service management, utility payments, and paid services — developed alongside a banking team integrating payment infrastructure for the first time.
+          GovTech CRM for housing management companies: resident requests (call centre, email, social media), debt tracking, owner and resident management, document storage, news, voting, statistics, employee management, building directory, and ACS point control. Paired with a resident mobile app (25,000+ active users) for service requests, bill payments, ACS control via integrated API, local voting, and emergency alerts. Team distributed across 3 European time zones plus US-based DevOps.
         </p>
 
-        <h4>My role &amp; challenges</h4>
+        <h4>What I achieved</h4>
         <ul class="challenge-list">
-          <li>Joined the project with no established delivery processes — rebuilt workflows, communication structure, and planning cycles from scratch</li>
-          <li>Managed a large cross-functional team: 2 backend devs, 1 frontend dev, 1 mobile dev, 1 QA, 1 designer, CTO, CEO, product manager, customer support team, accounting team, and a banking partner team</li>
-          <li>Coordinated parallel development tracks between our team and the banking team — both building payment integration for the first time with no shared precedent</li>
-          <li>Managed cross-timezone delivery with DevOps based in the US (10-hour time difference), requiring structured async communication and handover protocols</li>
-          <li>Introduced delivery transparency through revised reporting, structured sprint reviews, and aligned client communication</li>
+          <li><strong>No delivery structure existed on arrival</strong> → introduced Kanban planning in <strong>Linear</strong>, async protocols in <strong>Slack</strong>, and documentation in <strong>Notion</strong> / <strong>GitHub</strong> pipeline → delivery predictability grew from 60% to 80%</li>
+          <li><strong>Payment infrastructure had never been built</strong> → coordinated parallel development with banking partner team from scratch → first-ever bill payment integration launched in-app and CRM</li>
+          <li><strong>Site was slow and outdated</strong> → coordinated joint frontend and backend optimisation → 1.5× speed overall, up to 2× on key pages; full design refresh delivered</li>
+          <li><strong>Manual reporting was time-consuming</strong> → delivered CRM AI assistant for live user queries and automated employee performance reports</li>
+          <li><strong>New modules built from scratch:</strong> debt management, voting system, ACS management, statistics dashboard, payment flows</li>
         </ul>
 
-        <h4>Key outcomes</h4>
-        <div class="metrics-row">
-          <div class="metric-pill">
-            <strong>60→80%</strong>
-            <span>Delivery predictability</span>
-          </div>
-          <div class="metric-pill">
-            <strong>25K+</strong>
-            <span>Active users</span>
-          </div>
-          <div class="metric-pill">
-            <strong>✓</strong>
-            <span>Payment integration launched</span>
-          </div>
+        <div class="metrics-inline">
+          <div class="metric-pill"><strong>60→80%</strong><span>Delivery predictability</span></div>
+          <div class="metric-pill"><strong>1.5–2×</strong><span>Site speed</span></div>
+          <div class="metric-pill"><strong>25K+</strong><span>Mobile app users</span></div>
+          <div class="metric-pill"><strong>✓</strong><span>Payments launched</span></div>
+          <div class="metric-pill"><strong>✓</strong><span>AI assistant delivered</span></div>
         </div>
 
-        <h4>Team structure</h4>
+        <h4>Team</h4>
         <div class="team-chips">
-          <span class="chip">Backend ×2</span>
-          <span class="chip">Frontend</span>
-          <span class="chip">Mobile Dev</span>
-          <span class="chip">QA</span>
-          <span class="chip">Designer</span>
-          <span class="chip">CTO / CEO</span>
-          <span class="chip">Product Manager</span>
-          <span class="chip">Customer Support</span>
-          <span class="chip">Banking Team</span>
-          <span class="chip">Accounting</span>
-          <span class="chip">DevOps (US-based)</span>
+          <span class="chip">Backend ×2</span><span class="chip">Frontend</span><span class="chip">Mobile Dev</span>
+          <span class="chip">QA</span><span class="chip">Designer</span><span class="chip">CTO (embedded)</span>
+          <span class="chip">CEO (client)</span><span class="chip">Product Manager</span>
+          <span class="chip">Customer Support</span><span class="chip">Banking Team</span>
+          <span class="chip">Accounting</span><span class="chip">DevOps (US)</span>
         </div>
       </div>
     </div>
@@ -676,50 +726,34 @@
         <div class="project-num">02</div>
         <div>
           <div class="project-role-tag">Delivery Manager</div>
-          <div class="project-sidebar-title">Transportation SaaS Platform</div>
-          <div class="project-period">Nov 2024 — Feb 2026 · Inovari</div>
+          <div class="project-sidebar-title">Transportation Ticket Marketplace</div>
+          <div class="project-period">Mar 2025 — Feb 2026 · Inovari</div>
         </div>
       </div>
       <div class="project-body">
         <h4>Context</h4>
         <p class="project-desc">
-          A large-scale B2C transportation services platform — one of the top-3 in Ukraine — covering ticket sales for domestic and international routes, travel insurance, and a loyalty programme. The backend was split across two teams, with core business logic managed by a separate engineering group whose code our team depended on but could not directly access.
+          Top-3 B2C travel marketplace in Ukraine — bus, train, and plane tickets for domestic and international routes, including the official page of Kyiv Central Bus Station. Platform was live when I joined; my engagement focused on team process and new feature delivery. Backend split across two teams: core logic owned by an external group our team depended on but could not directly access.
         </p>
 
-        <h4>My role &amp; challenges</h4>
+        <h4>What I achieved</h4>
         <ul class="challenge-list">
-          <li>Managed delivery across a split-team architecture with external backend dependencies — required careful dependency mapping and cross-team synchronisation</li>
-          <li>Team included: 2 fullstack devs, 1 SEO dev, 1 QA, head of marketing/product manager, CEO, designer, accounting team, plus an external backend team</li>
-          <li>Worked under Kanban with two-week planning cycles; introduced more disciplined forecasting and task organisation for the development team</li>
-          <li>Improved team delivery consistency and developer output predictability through structured workflow adjustments</li>
+          <li><strong>Team had no structured delivery process</strong> → introduced Kanban in <strong>Linear</strong> with bi-weekly planning cycles, tracked in <strong>Notion</strong> and <strong>Google Docs</strong> → dev forecasting improved, bug rate decreased, feature releases became more timely</li>
+          <li><strong>Three major features were in scope simultaneously with external dependencies</strong> → mapped dependencies, coordinated with external backend team, kept workstreams moving in parallel → travel insurance, medical insurance, and loyalty programme all launched within 12 months</li>
         </ul>
 
-        <h4>Key outcomes</h4>
-        <div class="metrics-row">
-          <div class="metric-pill">
-            <strong>Top-3</strong>
-            <span>Platform scale in Ukraine</span>
-          </div>
-          <div class="metric-pill">
-            <strong>↑</strong>
-            <span>Dev forecast accuracy</span>
-          </div>
-          <div class="metric-pill">
-            <strong>✓</strong>
-            <span>Loyalty programme delivered</span>
-          </div>
+        <div class="metrics-inline">
+          <div class="metric-pill"><strong>Top-3</strong><span>Platform in Ukraine</span></div>
+          <div class="metric-pill"><strong>✓</strong><span>Travel &amp; medical insurance</span></div>
+          <div class="metric-pill"><strong>✓</strong><span>Loyalty programme</span></div>
+          <div class="metric-pill"><strong>↓</strong><span>Bug rate</span></div>
         </div>
 
-        <h4>Team structure</h4>
+        <h4>Team</h4>
         <div class="team-chips">
-          <span class="chip">Fullstack ×2</span>
-          <span class="chip">SEO Dev</span>
-          <span class="chip">QA</span>
-          <span class="chip">Designer</span>
-          <span class="chip">CEO</span>
-          <span class="chip">Head of Marketing / PM</span>
-          <span class="chip">Accounting</span>
-          <span class="chip">External Backend Team</span>
+          <span class="chip">Fullstack ×2</span><span class="chip">SEO Dev</span><span class="chip">QA</span>
+          <span class="chip">Designer</span><span class="chip">CEO</span><span class="chip">CGO / PO</span>
+          <span class="chip">Accounting</span><span class="chip">External Backend Team</span>
         </div>
       </div>
     </div>
@@ -729,7 +763,7 @@
       <div class="project-sidebar">
         <div class="project-num">03</div>
         <div>
-          <div class="project-role-tag">Project Manager → (from QA Engineer)</div>
+          <div class="project-role-tag">QA Engineer → Project Manager</div>
           <div class="project-sidebar-title">Fintech Banking Platform for SMBs</div>
           <div class="project-period">Oct 2020 — Oct 2024 · Right&amp;Above</div>
         </div>
@@ -737,33 +771,35 @@
       <div class="project-body">
         <h4>Context</h4>
         <p class="project-desc">
-          An online banking and payment platform for small and medium businesses, built for a Swiss-licensed fintech client operating from Cyprus. Over approximately 2 years on this project I transitioned from QA Engineer to Project Manager, taking on full delivery and client relationship ownership.
+          Online banking and payment platform for SMBs — Swiss-licensed fintech client based in Cyprus. Platform included role-based access control (RBAC), scheduled and recurring multi-currency payments, international transfers, and in-app document storage. Grew from QA Engineer into PM over ~2 years.
         </p>
-
-        <h4>As QA Engineer</h4>
-        <ul class="challenge-list">
-          <li>Covered manual and automated testing for web and mobile; executed regression and feature verification cycles</li>
-          <li>Identified, tracked, and resolved defects in collaboration with the development team</li>
-          <li>Developed test cases, scenarios, and visual QA reports for team-wide visibility</li>
-          <li>Mentored a QA intern through onboarding and into independent task execution</li>
-        </ul>
 
         <h4>As Project Manager</h4>
         <ul class="challenge-list">
-          <li>Led a cross-functional team of 7–11 people including frontend devs (×3), backend devs (×4, client-side), BAs (×2), and QA (×4) — all communication routed through me</li>
-          <li>Served as the primary point of contact for the international client; gathered, clarified, and aligned requirements throughout the lifecycle</li>
-          <li>Managed scope, delivery expectations, release coordination, and quality standards before each deployment</li>
-          <li>Mentored a PM intern over several months — building their confidence in core PM tasks and independent delivery</li>
+          <li><strong>Client had no direct access to the dev team</strong> → became the sole communication bridge; managed requirements, scope, and releases end-to-end in <strong>Jira</strong> and <strong>Confluence</strong>, reported via <strong>PowerPoint / Canva</strong></li>
+          <li><strong>Team grew from 6 to 11 people</strong> → maintained delivery quality and client alignment throughout scale-up</li>
+          <li><strong>Complex compliance features in parallel</strong> → coordinated RBAC, multi-currency scheduled payments, and international transfers simultaneously</li>
+          <li><strong>No PM support existed</strong> → mentored a PM intern from onboarding to independent delivery</li>
         </ul>
 
-        <h4>Team structure (as PM)</h4>
+        <h4>As QA Engineer</h4>
+        <ul class="challenge-list">
+          <li>Manual and automated testing in <strong>Cypress</strong>; regression, feature verification, defect tracking via <strong>Postman</strong> and <strong>BrowserStack</strong>; built test cases and visual QA reports; mentored a QA intern</li>
+        </ul>
+
+        <div class="metrics-inline">
+          <div class="metric-pill"><strong>6→11</strong><span>Team size as PM</span></div>
+          <div class="metric-pill"><strong>✓</strong><span>RBAC system delivered</span></div>
+          <div class="metric-pill"><strong>✓</strong><span>Multi-currency payments</span></div>
+          <div class="metric-pill"><strong>✓</strong><span>PM intern mentored</span></div>
+        </div>
+
+        <h4>Team</h4>
         <div class="team-chips">
-          <span class="chip">Frontend ×3</span>
-          <span class="chip">Backend ×4 (client-side)</span>
-          <span class="chip">QA ×4</span>
-          <span class="chip">Business Analyst ×2</span>
-          <span class="chip">PM Intern</span>
-          <span class="chip">Swiss-licensed Client (Cyprus)</span>
+          <span class="chip">Frontend ×3</span><span class="chip">Backend ×4 (client-side)</span>
+          <span class="chip">QA ×4</span><span class="chip">BA ×2</span>
+          <span class="chip">Designer (our side)</span><span class="chip">Designer / PO (client)</span>
+          <span class="chip">SEO</span><span class="chip">PM Intern</span>
         </div>
       </div>
     </div>
@@ -811,8 +847,11 @@
         <span class="skill-tag">Figma</span>
         <span class="skill-tag">Postman</span>
         <span class="skill-tag">BrowserStack</span>
+        <span class="skill-tag">Cypress</span>
         <span class="skill-tag">Google Sheets</span>
         <span class="skill-tag">DevTools</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">AI-powered documentation pipelines</span>
       </div>
     </div>
     <div class="skill-group">
@@ -830,10 +869,12 @@
       <div class="skill-group-label">Technical Background</div>
       <div class="skill-tags">
         <span class="skill-tag">Manual &amp; Automated Testing</span>
+        <span class="skill-tag">Cypress</span>
         <span class="skill-tag">Regression Testing</span>
         <span class="skill-tag">Test Case Design</span>
         <span class="skill-tag">Bug Tracking</span>
         <span class="skill-tag">API Testing</span>
+        <span class="skill-tag">RBAC Implementation</span>
         <span class="skill-tag">Computer Science (MSc)</span>
       </div>
     </div>
